@@ -131,6 +131,9 @@ session_start();
                 if (data.success) {
                     loginMessage.textContent = `Welcome, ${data.user.name} (${data.user.role}).`;
                     loginMessage.className = 'success';
+                    const targetPage = data.user.role === 'Admin' ? 'users.php' : 'dashboard.php';
+                    window.location.href = targetPage;
+                
                 } else {
                     loginMessage.textContent = data.message || 'Login failed.';
                     loginMessage.className = 'error';
