@@ -1,18 +1,18 @@
 <?php
 
-require_once 'config.php';
+require_once '../config.php';
 
 if (!isset($_SESSION[SESSION_USER])) {
     echo 'User not logged in.';
     exit;
 }
-require_once DBFile;
+require_once '../' . DB_FILE;
 
 
 
 
-if (!isset($_GET['filter'])) {
-    $filter = $_GET['filter']
+if (isset($_GET['filter'])) {
+    $filter = $_GET['filter'];
 
 }else{
     $filter = 'all';
