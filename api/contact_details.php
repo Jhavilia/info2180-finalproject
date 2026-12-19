@@ -47,9 +47,11 @@ if ($contact['type'] == 'Sales Lead') {
 ?>
 
 <div class="contact-header">
-    <h1><?php echo htmlspecialchars($contact['title'] . ' ' . $contact['firstname'] . ' ' . $contact['lastname']); ?></h1>
-    <p class="meta">Created on <?php echo date('F j, Y', strtotime($contact['created_at'])); ?> by <?php echo htmlspecialchars($contact['creator_name']); ?></p>
-    <p class="meta">Updated on <span id="updated-at"><?php echo date('F j, Y', strtotime($contact['updated_at'])); ?></span></p>
+    <div>
+        <h1><?php echo htmlspecialchars($contact['title'] . ' ' . $contact['firstname'] . ' ' . $contact['lastname']); ?></h1>
+        <p class="meta">Created on <?php echo date('F j, Y', strtotime($contact['created_at'])); ?> by <?php echo htmlspecialchars($contact['creator_name']); ?></p>
+        <p class="meta">Updated on <span id="updated-at"><?php echo date('F j, Y', strtotime($contact['updated_at'])); ?></span></p>
+    </div>
 
     <div class="contact-actions">
         <button id="assign-btn" class="btn-assign">Assign to me</button>
@@ -59,12 +61,24 @@ if ($contact['type'] == 'Sales Lead') {
 
 <p id="contact-message" class="message"></p>
 
-<table class="contact-info">
-    <tr><th>Email</th><td><?php echo htmlspecialchars($contact['email']); ?></td></tr>
-    <tr><th>Telephone</th><td><?php echo htmlspecialchars($contact['telephone']); ?></td></tr>
-    <tr><th>Company</th><td><?php echo htmlspecialchars($contact['company']); ?></td></tr>
-    <tr><th>Assigned To</th><td id="assigned-to"><?php echo htmlspecialchars($contact['assigned_name']); ?></td></tr>
-</table>
+<div class="contact-info">
+    <div>
+        <p class="label">Email</p>
+        <p><?php echo htmlspecialchars($contact['email']); ?></p>
+    </div>
+    <div>
+        <p class="label">Telephone</p>
+        <p><?php echo htmlspecialchars($contact['telephone']); ?></p>
+    </div>
+    <div>
+        <p class="label">Company</p>
+        <p><?php echo htmlspecialchars($contact['company']); ?></p>
+    </div>
+    <div>
+        <p class="label">Assigned To</p>
+        <p id="assigned-to"><?php echo htmlspecialchars($contact['assigned_name']); ?></p>
+    </div>
+</div>
 
 <div class="notes-card">
     <h2 class="notes-header">Notes</h2>
