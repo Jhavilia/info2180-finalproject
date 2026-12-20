@@ -2,13 +2,14 @@
 
 require_once 'config.php';
 
+
 if (!isset($_SESSION[SESSION_USER])) {
-    header('Location: ' . LoginPage);
+    header('Location: ' . LOGIN_PAGE);
     exit;
 }
 
-require_once DBFile;
-require_once AUTHFile;
+require_once DB_FILE;
+require_once AUTH_FILE;
 
 
 
@@ -23,11 +24,9 @@ require_once AUTHFile;
     <title> Dashboard - Dolphin CRM</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
+
 <body>
-
-
-
-
+    
 
 
 
@@ -44,10 +43,10 @@ require_once AUTHFile;
             <a href="new_contact.php" class="btn-primary">+ Add Contact</a>
         </div>
 
-        <!-- Accessibility (Lecture 9): feedback region for screen readers -->
+        
         <p id="dashboard-message" class="message" role="status" aria-live="polite"></p>
 
-        <!-- Accessibility (Lecture 9): filter group label + toggle state -->
+       
         <div class="filter-tabs" role="group" aria-label="Filter contacts">
             <span class="filter-label" aria-hidden="true">Filter By:</span>
             <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All Contacts</button>
@@ -56,12 +55,12 @@ require_once AUTHFile;
             <button type="button" class="filter-tab" data-filter="mine" aria-pressed="false">Assigned to me</button>
         </div>
 
-        <!-- Accessibility (Lecture 9): announce when table content changes -->
+        
         <p id="contacts-status" class="sr-only" aria-live="polite">Loading contacts...</p>
 
         <div class="table-wrapper">
             <table class="data-table">
-                <!-- Accessibility (Lecture 9): caption for screen readers -->
+                
                 <caption class="sr-only">List of contacts</caption>
                 <thead>
                     <tr>

@@ -1,6 +1,5 @@
 <?php
-
-require_once 'config.php';
+require_once '../config.php';
 
 if (!isset($_SESSION[SESSION_USER])) {
 
@@ -14,8 +13,7 @@ if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] != $_SESSION['csrf_toke
     exit;
 }
 
-
-require_once DBFile;
+require_once '../' . DB_FILE;
 
 $title      = strip_tags(trim($_POST['title']));
 $firstname  = strip_tags(trim($_POST['firstname']));

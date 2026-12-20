@@ -4,12 +4,13 @@ require_once 'config.php';
 
 if (!isset($_SESSION[SESSION_USER])) {
 
-     header('Location: ' . LoginPage);
+     header('Location: ' . LOGIN_PAGE);
     
     exit;
 }
-require_once DBFile;
-require_once AUTHFile;
+require_once DB_FILE;
+require_once AUTH_FILE;
+
 
 
 
